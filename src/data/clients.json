@@ -3,7 +3,7 @@
     "id": "client-clash-verge",
     "slug": "clash-verge",
     "name": "Clash Verge Rev",
-    "title": "Clash Verge Rev 订阅导入、接口接管与 Mihomo 分流调优指南（2027）",
+    "title": "Clash Verge Rev 使用教程：2027 好用机场推荐订阅导入与分流调优",
     "aliases": ["Clash Verge", "Clash Verge Rev", "Mihomo Party"],
     "platforms": ["Windows", "macOS", "Linux"],
     "supported_protocols": ["VLESS", "Trojan", "Hysteria2", "Shadowsocks", "AnyTLS", "TUIC"],
@@ -35,10 +35,10 @@
         "paragraphs": [
           "第一步，准备阶段先确认服务商控制台提供的通用订阅链接是否支持 Mihomo 语法格式。在导入前务必先关闭本机残留的旧代理开关，否则请求远端订阅服务器时会经过已失效节点形成死锁回环，引发超时报错。",
           "第二步，进入 Clash Verge Rev 左侧的订阅管理页签，将复制好的链接粘贴至顶部输入框并执行导入。成功生成配置文件后，打开右侧配置属性菜单，将自动更新间隔调整为十二小时至二十四小时，既能及时同步新增的专线节点入口，又可防止高频拉取触发风控频次限制。",
-          "第三步，面对部分好用机场推荐清单中常见的多区域混排问题，不建议直接手工修改原始订阅文档，因为下次远端更新时会覆盖本地修改。更稳妥的工程做法是新建全局扩展覆写脚本，通过规则前置函数在配置加载阶段自动注入自定义策略组，把 AI 研发域名固定绑定至指定区域的纯净节点，而将常规网页检索交由低延迟自动测速组调度。"
+          "第三步，面对部分好用机场推荐方案中常见的多区域混排问题，不建议直接手工修改原始订阅文档，因为下次远端更新时会覆盖本地修改。更稳妥的工程做法是新建全局扩展覆写脚本，通过规则前置函数在配置加载阶段自动注入自定义策略组，把 AI 研发域名固定绑定至指定区域的纯净节点，而将常规网页检索交由低延迟自动测速组调度。"
         ],
         "table": {
-          "caption": "Clash Verge Rev 五种核心运行模式工程参数对比表",
+          "caption": "Clash Verge Rev 五种核心运行模式工程配置对比表",
           "headers": ["运行模式", "接管作用域", "命令行兼容", "系统权限要求", "资源消耗", "典型适用场景"],
           "rows": [
             ["纯系统代理", "遵循系统设置的应用", "需手动设环境变量", "普通用户权限", "极低", "日常网页查阅与轻量办公"],
@@ -60,7 +60,7 @@
     "faqs": [
       {
         "q": "导入订阅后提示配置语法错误或节点列表空白怎么排查？",
-        "a": "首先确认粘贴的订阅地址完整且没有混入多余空格；其次检查本机是否开启了旧代理导致返回了错误提示页；最后核实当前内核已切换为新版 Mihomo 核心，以便正常解析现代传输参数。"
+        "a": "首先确认粘贴的订阅地址完整且没有混入多余空格；其次检查本机是否开启了旧代理导致返回了错误提示页；最后核实当前内核已切换为新版 Mihomo 核心，以便正常解析现代传输配置。"
       },
       {
         "q": "开启虚拟网卡模式后本地局域网打印机或内网服务连不上怎么办？",
@@ -81,7 +81,7 @@
     "id": "client-shadowrocket",
     "slug": "shadowrocket",
     "name": "Shadowrocket",
-    "title": "Shadowrocket 小火箭沙盒内存控制、按需连接与移动调优（2027）",
+    "title": "Shadowrocket 小火箭配置教程：2027 iOS 稳定机场推荐订阅与省电调优",
     "aliases": ["Shadowrocket", "小火箭"],
     "platforms": ["iOS", "iPadOS", "macOS Apple Silicon"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "WireGuard"],
@@ -140,7 +140,7 @@
       },
       {
         "q": "为什么切换无线网和蜂窝网后经常卡住十几秒才恢复？",
-        "a": "旧网络接口的套接字尚未释放。请在设置中启用网络变更自动重建连接，并检查是否开启了过于激进的多路复用参数导致弱网环境下队头阻塞。"
+        "a": "旧网络接口的套接字尚未释放。请在设置中启用网络变更自动重建连接，并检查是否开启了过于激进的多路复用选项导致弱网环境下队头阻塞。"
       },
       {
         "q": "手机开着小火箭会明显增加耗电量吗？",
@@ -157,7 +157,7 @@
     "id": "client-sing-box",
     "slug": "sing-box",
     "name": "sing-box",
-    "title": "sing-box 管线架构、二进制规则集与全平台联动手册（2027）",
+    "title": "sing-box 全平台配置手册：2027 专线机场推荐二进制规则集联动指南",
     "aliases": ["sing-box", "SFI", "SFA"],
     "platforms": ["Windows", "macOS", "Linux", "Android", "iOS", "OpenWrt"],
     "supported_protocols": ["VLESS", "Trojan", "Hysteria2", "TUIC", "ShadowTLS", "AnyTLS"],
@@ -209,7 +209,7 @@
     ],
     "faqs": [
       {
-        "q": "导入通用配置后启动报错提示未知字段或旧版参数失效怎么办？",
+        "q": "导入通用配置后启动报错提示未知字段或旧版配置失效怎么办？",
         "a": "sing-box 版本迭代节奏较快，部分早期文档中的旧版 DNS 或规则字段在新版内核中已被规范化。请确认所使用的订阅转换模板与当前客户端内核大版本保持同步。"
       },
       {
@@ -231,7 +231,7 @@
     "id": "client-v2rayn",
     "slug": "v2rayn",
     "name": "v2rayN",
-    "title": "v2rayN 双核调度、真连接测速与 Windows 进程隔离手册（2027）",
+    "title": "v2rayN Windows 配置教程：2027 稳定机场推荐真连接测速与双核调度",
     "aliases": ["v2rayN", "v2rayNG"],
     "platforms": ["Windows", "macOS", "Linux", "Android"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "VMess"],
@@ -243,7 +243,7 @@
       "便宜机场推荐"
     ],
     "summary": "从 Windows 桌面开发与多进程隔离角度出发，全面讲解 v2rayN 如何同时调度 Xray 与 sing-box 双引擎、识别 TCP 假延迟与真连接测试、以及在不干扰局域网与本地编译的前提下安全稳定运行。",
-    "core_takeaway": "v2rayN 通过统一前端调度双核心实现近乎零死角的协议覆盖，选线时务必以真连接测速为准而非仅看端口握手的虚假低延迟，并善用绕过大陆路由与进程例外清单保护本地开发环境。",
+    "core_takeaway": "v2rayN 通过统一前端调度双核心实现近乎零死角的协议覆盖，选线时务必以真连接测速为准而非仅看端口握手的虚假低延迟，并善用绕过大陆路由与进程例外列表保护本地开发环境。",
     "sections": [
       {
         "heading": "一、双引擎前端调度：为何 v2rayN 兼具轻量与全协议包容性",
@@ -306,7 +306,7 @@
     "id": "client-stash",
     "slug": "stash",
     "name": "Stash",
-    "title": "Stash 苹果全端 iCloud 同步、Apple TV 媒体分流与请求审计指南（2027）",
+    "title": "Stash 苹果生态配置教程：2027 好用机场推荐 iCloud 同步与 Apple TV 分流",
     "aliases": ["Stash"],
     "platforms": ["iOS", "iPadOS", "macOS", "tvOS"],
     "supported_protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "TUIC"],
@@ -380,7 +380,7 @@
     "id": "client-quantumult-x",
     "slug": "quantumult-x",
     "name": "Quantumult X",
-    "title": "Quantumult X（圈X）规则引擎优先级、资源解析与脚本调优（2027）",
+    "title": "Quantumult X 圈X 配置教程：2027 靠谱机场推荐资源解析与规则调优",
     "aliases": ["Quantumult X", "圈X"],
     "platforms": ["iOS", "iPadOS", "macOS"],
     "supported_protocols": ["Trojan", "Shadowsocks", "VMess", "VLESS"],
@@ -398,7 +398,7 @@
         "heading": "一、认识圈X 的独立配置语法与 2027 协议衔接逻辑",
         "paragraphs": [
           "在苹果移动端老玩家群体中，Quantumult X 凭借极具条理的分流图标矩阵、强大的请求重写流水线以及轻盈的交互界面长期保持着稳定口碑。不过与直接读取通用 YAML 配置文件的同类软件不同，圈X 采用的是自主设计的分段式文本配置体系，将服务器节点、分流规则、重写脚本与中间人解密各自归类管理。",
-          "随着 2027 年靠谱机场推荐与专线机场推荐市场全面向 VLESS 与 Trojan 等现代加密协议收敛，许多新手在直接粘贴服务商通用链接时会发现无法直接识别全部节点。要打通这一格式鸿沟，既可以直接选配面板提供的原生兼容订阅链接，也能借助圈X 生态内成熟的资源解析器，在拉取订阅的瞬间自动完成协议参数与端口字段的实时映射转换。"
+          "随着 2027 年靠谱机场推荐与专线机场推荐市场全面向 VLESS 与 Trojan 等现代加密协议收敛，许多新手在直接粘贴服务商通用链接时会发现无法直接识别全部节点。要打通这一格式鸿沟，既可以直接选配面板提供的原生兼容订阅链接，也能借助圈X 生态内成熟的资源解析器，在拉取订阅的瞬间自动完成协议字段与端口属性的实时映射转换。"
         ],
         "bullets": [
           "原生支持 Trojan、Shadowsocks、VMess 等成熟协议并逐步扩展现代加密特性",
@@ -447,7 +447,7 @@
       },
       {
         "q": "启用中间人解密（MITM）后部分银行或支付 App 报错提示证书不安全怎么办？",
-        "a": "绝对不要将金融、支付与系统认证域名写入解密主机清单。遇到此类拦截时请将其加入直连与跳过解密白名单，保证金融数据端到端原生校验。"
+        "a": "绝对不要将金融、支付与系统认证域名写入解密主机列表。遇到此类拦截时请将其加入直连与跳过解密白名单，保证金融数据端到端原生校验。"
       }
     ],
     "updated_at": "2027-01-01"

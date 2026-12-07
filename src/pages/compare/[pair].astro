@@ -22,7 +22,7 @@ const rightEval = getEvaluatedProvider(match.right.slug)!;
 
 const breadcrumbs = [
   { label: '首页总览', href: '/' },
-  { label: '1v1 评测对照', href: '/compare/' },
+  { label: '1v1 横向对比', href: '/compare/' },
   { label: `${match.left.name} vs ${match.right.name}` },
 ];
 
@@ -54,14 +54,14 @@ const rows = [
 ---
 
 <GazetteFrame
-  title={`${match.left.name} vs ${match.right.name} 2027 参数对比`}
-  description={`横向对比 ${match.left.name} 与 ${match.right.name} 的专线类型、起步月付价格、单位流量成本及适用场景。`}
+  title={`${match.left.name} vs ${match.right.name} 哪个好？2027 机场推荐实测对比`}
+  description={`2027 机场推荐 1v1 深度对比：横向评测 ${match.left.name} 与 ${match.right.name} 的专线线路、起步月付价格、单位流量成本及适用场景。`}
   canonicalPath={`/compare/${pair}/`}
   breadcrumbs={breadcrumbs}
 >
   <section class="border border-[#CFD3C4] bg-white p-6">
     <h1 class="text-2xl font-extrabold text-[#191D16]">
-      {match.left.name} vs {match.right.name}：2027 核心参数对照
+      {match.left.name} vs {match.right.name}：2027 稳定机场推荐核心指标对比
     </h1>
 
     <div class="gazette-scroll-x mt-5">

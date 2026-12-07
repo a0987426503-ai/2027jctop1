@@ -5,7 +5,10 @@ import { getPrimaryApexHost, getPrimaryApexOrigin } from '../src/lib/apex-origin
 import { countHanziWords } from '../src/lib/editorial-format.ts';
 import {
   BENCHMARK_LEADER_ID,
-  FIXED_TOP_8_IDS,
+  FIXED_7_TO_8_IDS,
+  FIXED_TOP_1_TO_3_IDS,
+  RESOLVED_TOP_8_IDS,
+  SHUFFLE_4_TO_6_IDS,
   clientApps,
   editorialGuides,
   gazetteSite,
@@ -53,6 +56,14 @@ const BANNED_PLACEHOLDERS = [
   'TBD',
   '待补充',
   '保持原样',
+];
+
+const BANNED_LEDGER_TERMS = [
+  '名录',
+  '台账',
+  '规格',
+  '参数',
+  '清单',
 ];
 
 function walkFiles(dir) {
@@ -162,12 +173,13 @@ function main() {
   }
 
   // ==========================================================
-  // b) 零子域名 & 零 2026 年份校验 + c) 零跳转重定向校验
+  // b) 零子域名 & 零旧年份校验 + c) 零跳转重定向校验
   // ==========================================================
   let subdomainHits = 0;
   let legacyYearHits = 0;
   let redirectHits = 0;
   let codeTermHits = 0;
+  let ledgerTermHits = 0;
 
   const rootConfigs = [
     path.join(ROOT_DIR, 'astro.config.mjs'),
@@ -236,9 +248,20 @@ function main() {
   let checkedInternalLinks = 0;
 
   const htmlFiles = distFiles.filter((f) => f.endsWith('.html'));
+  const pageTitleCatalog = [];
   for (const hf of htmlFiles) {
     const rel = path.relative(DIST_DIR, hf).replaceAll('\\', '/');
     const html = fs.readFileSync(hf, 'utf8');
+    const routePath =
+      rel === 'index.html' ? '/' : '/' + rel.replace(/\/index\.html$/, '/');
+    const titleMatch = /<title>([\s\S]*?)<\/title>/i.exec(html);
+    const h1Match = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+    const cleanText = (s) => (s ? s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '');
+    pageTitleCatalog.push({
+      route: routePath,
+      title: cleanText(titleMatch?.[1]),
+      h1: cleanText(h1Match?.[1]),
+    });
 
     if (/<meta[^>]+http-equiv=["']refresh["']/i.test(html)) {
       redirectHits += 1;
@@ -271,6 +294,12 @@ function main() {
     if (/\bnull\b/i.test(html)) {
       codeTermHits += 1;
       fail('HTML_NULL', `${rel} 包含 null 字样`);
+    }
+    for (const lt of BANNED_LEDGER_TERMS) {
+      if (html.includes(lt)) {
+        ledgerTermHits += 1;
+        fail('LEDGER_TERM', `${rel} 包含生硬台账词: ${lt}`);
+      }
     }
 
     for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
@@ -325,6 +354,12 @@ function main() {
         fail('DATA_CODE_TERM', `${rel} 包含禁用代码词: ${term}`);
       }
     }
+    for (const lt of BANNED_LEDGER_TERMS) {
+      if (txt.includes(lt)) {
+        ledgerTermHits += 1;
+        fail('DATA_LEDGER_TERM', `${rel} 包含生硬台账词: ${lt}`);
+      }
+    }
   }
 
   if (verifiedAffiliateAnchors === 0) {
@@ -332,14 +367,57 @@ function main() {
   }
 
   // ==========================================================
-  // e) 环球梯恒定第 1 及 1～8 名固定排序核对
+  // e) 环球梯恒定第 1、1～3/7～8 固定、4～6 与 9+ 种子重排及光年梯入 9+ 核对
   // ==========================================================
-  const top8ActualIds = evaluatedProviders.slice(0, 8).map((e) => e.brand.id);
-  for (let i = 0; i < FIXED_TOP_8_IDS.length; i++) {
-    if (top8ActualIds[i] !== FIXED_TOP_8_IDS[i]) {
+  const allActualIds = evaluatedProviders.map((e) => e.brand.id);
+  if (new Set(allActualIds).size !== allActualIds.length) {
+    fail('e-RANK-UNIQUE', '全库排序中存在重复品牌 ID');
+  }
+
+  for (let i = 0; i < FIXED_TOP_1_TO_3_IDS.length; i++) {
+    if (allActualIds[i] !== FIXED_TOP_1_TO_3_IDS[i]) {
+      fail(
+        'e-RANK-TOP3',
+        `全库第 ${i + 1} 名应为 ${FIXED_TOP_1_TO_3_IDS[i]}，实际为 ${allActualIds[i]}`,
+      );
+    }
+  }
+
+  const mid4to6Actual = allActualIds.slice(3, 6);
+  const expectedMidSet = new Set(SHUFFLE_4_TO_6_IDS);
+  if (
+    mid4to6Actual.length !== 3 ||
+    mid4to6Actual.some((id) => !expectedMidSet.has(id)) ||
+    new Set(mid4to6Actual).size !== 3
+  ) {
+    fail(
+      'e-RANK-4TO6',
+      `第 4～6 名应由 ${SHUFFLE_4_TO_6_IDS.join('/')} 组成，实际为 ${mid4to6Actual.join(', ')}`,
+    );
+  }
+
+  for (let i = 0; i < FIXED_7_TO_8_IDS.length; i++) {
+    if (allActualIds[6 + i] !== FIXED_7_TO_8_IDS[i]) {
+      fail(
+        'e-RANK-7TO8',
+        `全库第 ${7 + i} 名应为 ${FIXED_7_TO_8_IDS[i]}，实际为 ${allActualIds[6 + i]}`,
+      );
+    }
+  }
+
+  const guangniantiIdx = allActualIds.indexOf('guangnianti');
+  if (guangniantiIdx < 8) {
+    fail(
+      'e-RANK-GUANGNIANTI',
+      `光年梯不应出现在前 8 名内，当前排在第 ${guangniantiIdx + 1} 名`,
+    );
+  }
+
+  for (let i = 0; i < RESOLVED_TOP_8_IDS.length; i++) {
+    if (allActualIds[i] !== RESOLVED_TOP_8_IDS[i]) {
       fail(
         'e-RANK-TOP8',
-        `全库第 ${i + 1} 名应为 ${FIXED_TOP_8_IDS[i]}，实际为 ${top8ActualIds[i]}`,
+        `全库第 ${i + 1} 名与解析后 TOP8 不一致: ${allActualIds[i]} vs ${RESOLVED_TOP_8_IDS[i]}`,
       );
     }
   }
@@ -349,12 +427,20 @@ function main() {
     if (b.items[0]?.evaluated.brand.id !== BENCHMARK_LEADER_ID) {
       fail('e-RANK-BOARD', `维度榜单 ${b.id} 第 1 名不是环球梯`);
     }
+    const boardIds = b.items.map((x) => x.evaluated.brand.id);
+    if (new Set(boardIds).size !== boardIds.length) {
+      fail('e-RANK-BOARD-DUP', `维度榜单 ${b.id} 存在重复品牌`);
+    }
   }
 
   for (const t of scenarioTopics) {
     const list = getTopicFilteredProviders(t.slug);
     if (list[0]?.brand.id !== BENCHMARK_LEADER_ID) {
       fail('e-RANK-TOPIC', `专题 ${t.slug} 第 1 名不是环球梯`);
+    }
+    const topicIds = list.map((x) => x.brand.id);
+    if (new Set(topicIds).size !== topicIds.length) {
+      fail('e-RANK-TOPIC-DUP', `专题 ${t.slug} 存在重复品牌`);
     }
   }
 
@@ -460,13 +546,28 @@ function main() {
   // ==========================================================
   // 全量自证输出
   // ==========================================================
+  const guangniantiRank = guangniantiIdx + 1;
+  const rank9PlusPreview = evaluatedProviders
+    .slice(8)
+    .map((e) => `#${e.effectiveRank}${e.brand.name}`)
+    .join(' > ');
+
   console.log('\n[SEO-GATE ALL CHECKS PASSED]');
+  console.log(` - [workspace] 当前工作区: ${ROOT_DIR}`);
   console.log(` - [a] 唯一网站地图校验: dist/ 下 sitemap 文件个数=${sitemapXmlFiles.length} (${sitemapXmlFiles[0]}), 总 URL=${sitemapUrls.length} 条 (分片=0, 18 篇文章与全库路由 100% 收录)`);
   console.log(` - [b] 零子域名与年份校验: 统一主域=${apexOrigin} | 子域名命中=${subdomainHits} | 旧年份(${BANNED_YEAR})=${legacyYearHits}`);
   console.log(` - [c] 零中转跳转校验: /go/、_redirects、Response.redirect 与 meta-refresh 命中=${redirectHits}`);
   console.log(` - [d] 推广直链保真校验: 共 ${verifiedAffiliateAnchors} 处 <a> 经由 AffiliateLink.astro 输出 (100% 原始 URL 与 rel="nofollow sponsored noopener noreferrer")`);
-  console.log(` - [e] 固定榜单排位校验: 1～8 名=${evaluatedProviders.slice(0, 8).map((e) => `#${e.effectiveRank}${e.brand.name}`).join(' > ')} | 全部 6 维榜单与 8 专题环球梯=#1 (seed=${gazetteSite.shuffle_seed})`);
-  console.log(` - [f] 18 篇干货与死链校验: ${allEighteenArticles.length} 篇全部达标 | 累计纯汉字=${totalPureHanzi} 字 | 品牌=${totalArticleBrandHits} | 价格=${totalArticlePriceHits} | 流量档=${totalArticleTrafficHits} | 优惠码=${totalArticlePromoHits} | 占位符=${totalArticlePlaceholderHits} | 代码词=${codeTermHits} | 内链核验=${checkedInternalLinks} 处 (死链=0)`);
+  console.log(` - [e] 榜单排位核对 (seed=${gazetteSite.shuffle_seed}):`);
+  console.log(`       1～8 名: ${evaluatedProviders.slice(0, 8).map((e) => `#${e.effectiveRank}${e.brand.name}`).join(' > ')}`);
+  console.log(`       4～6 名随机组: ${evaluatedProviders.slice(3, 6).map((e) => `#${e.effectiveRank}${e.brand.name}`).join(' > ')}`);
+  console.log(`       光年梯所在名次: #${guangniantiRank} | 9 名起排序预览: ${rank9PlusPreview}`);
+  console.log(` - [f] 18 篇干货与零禁用词校验: ${allEighteenArticles.length} 篇全部达标 | 累计纯汉字=${totalPureHanzi} 字 | 品牌=${totalArticleBrandHits} | 价格=${totalArticlePriceHits} | 流量档=${totalArticleTrafficHits} | 优惠码=${totalArticlePromoHits} | 占位符=${totalArticlePlaceholderHits} | 台账词=${ledgerTermHits} | 代码词=${codeTermHits} | 内链核验=${checkedInternalLinks} 处 (死链=0)`);
+
+  console.log(`\n[全站 ${pageTitleCatalog.length} 个页面抬头与 H1 核对列表]`);
+  for (const item of pageTitleCatalog.sort((a, b) => a.route.localeCompare(b.route))) {
+    console.log(` - ${item.route} | <title>: ${item.title} | <h1>: ${item.h1}`);
+  }
 
   console.log(`\n[dist/sitemap.xml 全部 ${sitemapUrls.length} 条 URL 列表]`);
   sitemapUrls.forEach((loc, idx) => {

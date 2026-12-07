@@ -2,7 +2,7 @@
   {
     "id": "post-selection-framework-2027",
     "slug": "selection-framework-2027",
-    "title": "2027 机场推荐工程化筛选模型：从跨周期可用性、时延抖动到成本韧性",
+    "title": "2027 机场推荐筛选攻略：稳定机场、低延迟专线与老牌靠谱评估模型",
     "keyword_level": 5,
     "category": "选型方法论",
     "target_keywords": [
@@ -78,7 +78,7 @@
   {
     "id": "post-dedicated-line-architecture-2027",
     "slug": "dedicated-line-architecture-2027",
-    "title": "2027 专线机场推荐技术深潜：海底路由、BGP 多线与 IEPL/IPLC 架构对照",
+    "title": "2027 专线机场推荐技术深潜：IEPL/IPLC 与 BGP 多线高速架构实测对照",
     "keyword_level": 4,
     "category": "传输架构科普",
     "target_keywords": [
@@ -153,7 +153,7 @@
   {
     "id": "post-protocol-evolution-2027",
     "slug": "protocol-evolution-2027",
-    "title": "2027 现代传输协议栈演进：从 DPI 指纹对抗看 VLESS、Trojan 与 QUIC 差异",
+    "title": "2027 靠谱机场推荐协议指南：VLESS、Trojan 与 QUIC 传输性能对比",
     "keyword_level": 4,
     "category": "协议技术栈",
     "target_keywords": [
@@ -218,8 +218,8 @@
         "a": "老旧且早已停止维护的桌面客户端无法识别新版 VLESS 协议字段。只需更换为 2027 年主流维护中的 Clash Verge Rev、v2rayN 最新内核或 sing-box 客户端即可正常显示。"
       },
       {
-        "q": "现代协议还需要单独设置复杂的混淆参数吗？",
-        "a": "不需要。所有规范运营的服务商都会在订阅链接中预先封装好标准传输层与 TLS 伪装参数，用户直接导入订阅即可开箱即用，切勿随意手动更改参数以免握手失败。"
+        "q": "现代协议还需要单独设置复杂的混淆选项吗？",
+        "a": "不需要。所有规范运营的服务商都会在订阅链接中预先封装好标准传输层与 TLS 伪装配置，用户直接导入订阅即可开箱即用，切勿随意手动更改配置以免握手失败。"
       }
     ],
     "updated_at": "2027-01-01"
@@ -227,7 +227,7 @@
   {
     "id": "post-cost-accounting-2027",
     "slug": "cost-accounting-2027",
-    "title": "2027 便宜机场推荐与生命周期成本模型：计费口径、节点倍率与主备配比精算",
+    "title": "机场推荐 2027 省钱精算：月付、年付与不限时流量高性价比配比方案",
     "keyword_level": 4,
     "category": "成本精算",
     "target_keywords": [

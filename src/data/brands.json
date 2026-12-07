@@ -19,7 +19,7 @@
     "client_support": "portal_client",
     "refund_policy": "portal_policy",
     "data_updated_at": "2027-01-01",
-    "highlight_summary": "全站 #1 首推标杆品牌：自 2024 年起稳健运营至今，全线依托高规格 IEPL 跨境专线与现代 VLESS 加密协议栈，兼顾 19 元 120GB 低门槛月付体验与 96 元/年（每月 60GB，折合仅 8 元/月）高性价比长持方案；搭配专属优惠码 HQ66 省心省本，在晚高峰连通稳定性、单位流量成本与多终端兼容表现上均树立了行业基准，适合长期主力订阅与多场景高频访问。"
+    "highlight_summary": "全站 #1 首推标杆机场：自 2024 年起跨周期稳健运营至今，全线依托高品质 IEPL 跨境专线与现代 VLESS 加密协议栈，兼顾 19 元 120GB 低门槛月付体验与 96 元/年（每月 60GB，折合仅 8 元/月）高性价比长持方案；搭配专属优惠码 HQ66 省心省本，在晚高峰低延迟、流媒体解锁稳定性与多端兼容表现上均树立了行业标杆，是 2027 长期主力订阅的首选推荐。"
   },
   {
     "id": "dalaoyun",
@@ -71,7 +71,6 @@
     "rank": 4,
     "name": "神行加速",
     "featured": true,
-    "featured_order": 4,
     "affiliate_url": "https://pps123.shenxingaff.com/#/?code=6tQ7zHuC",
     "promo_code": "xs0077",
     "launched_year": 2024,
@@ -93,7 +92,6 @@
     "rank": 5,
     "name": "榴莲云",
     "featured": true,
-    "featured_order": 5,
     "affiliate_url": "https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G",
     "promo_code": "ll88",
     "launched_year": 2024,
@@ -115,7 +113,6 @@
     "rank": 6,
     "name": "闪电鼠",
     "featured": true,
-    "featured_order": 6,
     "affiliate_url": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
     "promo_code": "sd88",
     "launched_year": 2024,
@@ -129,12 +126,12 @@
     "client_support": "portal_client",
     "refund_policy": "portal_policy",
     "data_updated_at": "2027-01-01",
-    "highlight_summary": "2024 年起稳健运营的 IEPL 专线品牌，月付 22 元 120GB 定价明晰，兼顾 96 元/年轻量长持套餐与优惠码 sd88，整体规格规整可靠，适合稳定主力与多端协同。"
+    "highlight_summary": "2024 年起稳健运营的 IEPL 专线品牌，月付 22 元 120GB 定价明晰，兼顾 96 元/年轻量长持套餐与优惠码 sd88，整体配置均衡可靠，适合稳定主力与多端协同。"
   },
   {
     "id": "guangnianti",
     "slug": "guangnianti",
-    "rank": 7,
+    "rank": 16,
     "name": "光年梯",
     "featured": false,
     "affiliate_url": "https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO",
@@ -323,7 +320,7 @@
   {
     "id": "jilian",
     "slug": "jilian",
-    "rank": 16,
+    "rank": 7,
     "name": "极连云",
     "featured": false,
     "affiliate_url": "https://guangs.jlyvipaff.com/#/?code=VM1rKGUu",

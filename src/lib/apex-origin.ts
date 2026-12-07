@@ -6,7 +6,7 @@ import siteConfig from '../data/site.json' with { type: 'json' };
  * 2. 回退读取 src/data/site.json 中的 base_url / domain；
  * 3. 无正式域名时安全使用默认主域名，确保静态编译与 XML 生成零报错。
  */
-export const DEFAULT_APEX_ORIGIN = 'https://2027jiedianceping.example';
+export const DEFAULT_APEX_ORIGIN = 'https://2027jichangtop1.top';
 
 const BANNED_SUBDOMAIN_RE = /^(?:www|blog|go|m|cdn)\./i;
 

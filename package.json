@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/seo-gate.mjs",
     "preview": "astro preview",
+    "preview:file": "npm run build && node scripts/build-local-preview.mjs",
     "verify": "node scripts/seo-gate.mjs",
     "push:indexnow": "node scripts/push_indexnow.js",
     "build:push": "npm run build && npm run push:indexnow"

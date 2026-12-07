@@ -6,18 +6,18 @@ import { catalogMetrics } from '../../lib/rank-calculator.ts';
 
 const breadcrumbs = [
   { label: '首页总览', href: '/' },
-  { label: '关于评测局' },
+  { label: '关于本站' },
 ];
 ---
 
 <GazetteFrame
-  title="关于 2027 节点评测局"
-  description="了解 2027 节点评测局的建站初衷、公开参数核验规范与独立数据更新机制。"
+  title={`关于 ${gazetteSite.site_name} — 2027 稳定专线机场推荐与独立评测站`}
+  description={`了解 ${gazetteSite.site_name} 的建站初衷、2027 机场推荐公开核验规范与独立数据更新机制。`}
   canonicalPath="/about/"
   breadcrumbs={breadcrumbs}
 >
   <section class="border border-[#CFD3C4] bg-white p-6 space-y-4">
-    <h1 class="text-2xl font-extrabold text-[#191D16]">关于 {gazetteSite.site_name}</h1>
+    <h1 class="text-2xl font-extrabold text-[#191D16]">关于 {gazetteSite.site_name}：中立透明的 2027 机场推荐索引站</h1>
     <p class="text-sm leading-relaxed text-[#384031]">
       {gazetteSite.site_name}成立于 2027 年度数据周期，致力于通过结构化档案消除跨境网络选型中的信息不对称。当前全库共追踪 {catalogMetrics.totalBrands} 家服务商与 {catalogMetrics.totalPlans} 档公开套餐方案，所有统计指标均随构建自动校验更新。
     </p>

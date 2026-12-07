@@ -2,27 +2,31 @@
 import GazetteFrame from '../../layouts/GazetteFrame.astro';
 import { formatYuanPrice } from '../../lib/editorial-format.ts';
 import { providerProfiles, subscriptionPlans } from '../../lib/gazette-catalog.ts';
-import { catalogMetrics } from '../../lib/rank-calculator.ts';
+import { catalogMetrics, evaluatedProviders } from '../../lib/rank-calculator.ts';
 
 const brandMap = new Map(providerProfiles.map((b) => [b.id, b]));
+const rankMap = new Map(evaluatedProviders.map((e) => [e.brand.id, e.effectiveRank]));
+const sortedPlans = subscriptionPlans
+  .slice()
+  .sort((a, b) => (rankMap.get(a.brand_id) ?? 999) - (rankMap.get(b.brand_id) ?? 999));
 const breadcrumbs = [
   { label: '首页总览', href: '/' },
-  { label: '套餐统计库' },
+  { label: '套餐价格大全' },
 ];
 ---
 
 <GazetteFrame
-  title="2027 套餐定价与流量配额统计库"
-  description="汇总全库 57 档公开月付、年付与一次性不限时流量套餐，统一折算单位流量价格。"
+  title="2027 机场推荐套餐定价大全：月付、年付及不限时流量汇总"
+  description="汇总 2027 机场推荐全库 57 档公开月付、年付与一次性不限时流量套餐，按品牌综合顺位展示报价与配额明细。"
   canonicalPath="/database/"
   breadcrumbs={breadcrumbs}
 >
   <section class="border border-[#CFD3C4] bg-white p-6">
     <h1 class="text-2xl font-extrabold text-[#191D16]">
-      2027 全库 {catalogMetrics.totalPlans} 档套餐定价统计明细
+      2027 高性价比机场推荐套餐定价与流量配额大全（{catalogMetrics.totalPlans} 档）
     </h1>
     <p class="mt-2 text-sm text-[#384031]">
-      按计费周期（月付 / 年付 / 一次性不限时）与重置方式拆解每档公开报价。
+      按品牌综合推荐顺位与计费周期（月付 / 年付 / 一次性不限时）拆解每档公开报价与流量配额。
     </p>
 
     <div class="gazette-scroll-x mt-5">
@@ -38,7 +42,7 @@ const breadcrumbs = [
           </tr>
         </thead>
         <tbody class="divide-y divide-[#E6E8DF]">
-          {subscriptionPlans.map((plan) => {
+          {sortedPlans.map((plan) => {
             const owner = brandMap.get(plan.brand_id);
             const periodLabel =
               plan.period === 'month' ? '月付' : plan.period === 'year' ? '年付' : '一次性不限时';

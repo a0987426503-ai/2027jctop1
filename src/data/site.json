@@ -1,25 +1,25 @@
 {
   "site_id": "moss-gazette-2027",
-  "site_name": "2027节点评测局",
-  "site_tagline": "2027 机场梯子专线规格核对、单位流量成本精算与多场景实测档案",
-  "domain": "2027jiedianceping.example",
-  "base_url": "https://2027jiedianceping.example",
+  "site_name": "2027机场top1",
+  "site_tagline": "2027 机场推荐与稳定专线评测：覆盖高速机场、靠谱老牌梯子、单价精算与多场景实测档案",
+  "domain": "2027jichangtop1.top",
+  "base_url": "https://2027jichangtop1.top",
   "language": "zh-CN",
   "default_year": 2027,
   "data_updated_at": "2027-01-01",
   "shuffle_seed": 202749,
   "ui_meta": {
-    "badge_text": "2027 实测核验",
+    "badge_text": "2027 实测优选",
     "nav_home_label": "首页总览",
-    "lead_heading": "首席基准参考档案",
-    "lead_subheading": "依据 2027 公开套餐价目、专线链路拓扑与跨周期运营记录实时核算",
+    "lead_heading": "2027 机场推荐 · 首选标杆",
+    "lead_subheading": "基于 2027 在售套餐价格、IEPL/IPLC 专线拓扑与跨周期稳定运行记录实时核算",
     "disclosure_title": "中立评估口径与推广声明"
   },
   "disclosure": {
     "neutrality_statement": "本站围绕各服务商公开的套餐价格、计费周期、IEPL/IPLC 专线架构、加密协议栈及上线运营年限进行结构化整理，如实展示方案特色与适配场景。",
-    "affiliate_disclosure": "站内部分官方直达链接包含合作伙伴追踪参数，经由此类直链完成订阅可能为本站带来返佣收益，但全部排序模型与评分计算均独立运行。",
+    "affiliate_disclosure": "站内部分官方直达链接包含合作伙伴追踪标识，经由此类直链完成订阅可能为本站带来返佣收益，但全部排序模型与评分计算均独立运行。",
     "methodology_note": "收录总量、月付中位门槛、单位流量单价、量化得分与三梯队分组均由静态构建引擎基于单一数据源自动演算。",
-    "no_fabrication_policy": "节点实时负载、并发设备支持与流媒体解锁表现请以服务商官网说明及个人短周期月付验线为准，本站坚持透明严谨的参数核对原则。",
-    "footer_disclaimer": "本站仅提供公开网络传输方案的参数整理与选型参考，不直接运营或提供任何跨境网络接入服务。"
+    "no_fabrication_policy": "节点实时负载、并发设备支持与流媒体解锁表现请以服务商官网说明及个人短周期月付验线为准，本站坚持透明严谨的实测核验原则。",
+    "footer_disclaimer": "本站仅提供公开网络传输方案的评测梳理与选型参考，不直接运营或提供任何跨境网络接入服务。"
   }
 }

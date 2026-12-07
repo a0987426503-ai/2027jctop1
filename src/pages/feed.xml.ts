@@ -15,8 +15,8 @@ export function GET() {
       const link = toAbsoluteOriginUrl(entry.path);
       const itemTitle =
         entry.path === '/'
-          ? `${gazetteSite.site_name} 首页总览`
-          : `${gazetteSite.site_name} · ${entry.path}`;
+          ? `${gazetteSite.site_name} — 2027 机场推荐首页总览`
+          : `${gazetteSite.site_name} · 2027 机场推荐（${entry.path}）`;
       const pubDate = toRfc822String(entry.lastmod || gazetteSite.data_updated_at);
       return [
         '    <item>',

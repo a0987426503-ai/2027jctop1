@@ -28,14 +28,14 @@ const { brand, effectiveRank } = entry;
 const neighbors = evaluatedProviders.filter((e) => e.brand.slug !== brand.slug).slice(0, 4);
 const breadcrumbs = [
   { label: '首页总览', href: '/' },
-  { label: '全库对比表', href: '/providers/' },
+  { label: '机场推荐全览', href: '/providers/' },
   { label: `${brand.name} 评测` },
 ];
 ---
 
 <GazetteFrame
-  title={`${brand.name} 2027 实测规格与套餐价格档案`}
-  description={`${brand.name} 采用 ${brand.line_type_raw} 传输与 ${brand.protocols_raw} 协议，${brand.plans_summary}。`}
+  title={`${brand.name} 怎么样？2027 机场推荐实测：专线、套餐价格与优惠码`}
+  description={`2027 机场推荐深度测评：${brand.name}（综合顺位 #${effectiveRank}）采用 ${brand.line_type_raw} 传输与 ${brand.protocols_raw} 协议，${brand.plans_summary}。`}
   canonicalPath={`/reviews/${brand.slug}/`}
   ogType="article"
   breadcrumbs={breadcrumbs}
@@ -54,7 +54,7 @@ const breadcrumbs = [
     </div>
 
     <h1 class="mt-4 text-2xl font-extrabold text-[#191D16] sm:text-3xl">
-      {brand.name} 2027 线路架构、资费表与适配实录
+      {brand.name} 2027 深度评测：专线表现、套餐资费与靠谱度解析
     </h1>
 
     <p class="mt-3 text-sm leading-relaxed text-[#384031]">
@@ -131,7 +131,7 @@ const breadcrumbs = [
                   {formatYuanPrice(p.price)}
                 </td>
                 <td class="px-3 py-2.5 font-mono text-[#191D16] whitespace-nowrap">
-                  {p.data_gb ? `${p.data_gb} GB` : '按官网规格'}
+                  {p.data_gb ? `${p.data_gb} GB` : '以官网为准'}
                 </td>
                 <td class="px-3 py-2.5 text-[#616B58] whitespace-nowrap">
                   {p.note || '按周期重置'}

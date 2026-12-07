@@ -38,14 +38,14 @@ const currentPath = Astro.url.pathname;
 
 const ribbonLinks = [
   { label: gazetteSite.ui_meta.nav_home_label, href: '/' },
-  { label: '全库对比表', href: '/providers/' },
-  { label: '六维专项榜', href: '/ranking/' },
-  { label: '1v1 评测对照', href: '/compare/' },
-  { label: '八大场景选型', href: '/recommend/' },
-  { label: '三梯队归档', href: '/tier-list/' },
-  { label: '套餐统计库', href: '/database/' },
+  { label: '机场推荐全览', href: '/providers/' },
+  { label: '六维专项榜单', href: '/ranking/' },
+  { label: '1v1 横向对比', href: '/compare/' },
+  { label: '八大场景推荐', href: '/recommend/' },
+  { label: '三梯队实力榜', href: '/tier-list/' },
+  { label: '套餐价格大全', href: '/database/' },
   { label: '选型指南', href: '/guides/' },
-  { label: '客户端适配', href: '/clients/' },
+  { label: '客户端教程', href: '/clients/' },
   { label: '排障手册', href: '/issues/' },
   { label: '评测方法论', href: '/methodology/' },
 ];
@@ -101,16 +101,13 @@ const ribbonLinks = [
               {gazetteSite.site_name}
             </span>
           </a>
-          <span class="border border-[#CFD3C4] bg-[#F2F3EE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#4A5D23] whitespace-nowrap">
-            {gazetteSite.data_updated_at} 更新
-          </span>
           <span class="hidden text-xs text-[#616B58] xl:inline-block whitespace-nowrap">
             收录 {catalogMetrics.totalBrands} 家服务商 · {catalogMetrics.totalPlans} 档公开套餐
           </span>
         </div>
 
         <form action="/search/" method="get" role="search" class="flex shrink-0 items-center gap-1.5">
-          <label for="gazette-search-input" class="sr-only">站内参数搜索</label>
+          <label for="gazette-search-input" class="sr-only">站内全库搜索</label>
           <input
             id="gazette-search-input"
             type="search"
@@ -234,10 +231,10 @@ const ribbonLinks = [
             </div>
             <ul class="mt-3 space-y-2 text-xs">
               <li><a href="/" class="whitespace-nowrap hover:text-white">首页总览</a></li>
-              <li><a href="/providers/" class="whitespace-nowrap hover:text-white">20 家服务商全库对比</a></li>
-              <li><a href="/ranking/" class="whitespace-nowrap hover:text-white">六维量化专项排行</a></li>
-              <li><a href="/tier-list/" class="whitespace-nowrap hover:text-white">三梯队稳健度分层</a></li>
-              <li><a href="/database/" class="whitespace-nowrap hover:text-white">套餐定价统计库</a></li>
+              <li><a href="/providers/" class="whitespace-nowrap hover:text-white">20 家精选机场推荐对比</a></li>
+              <li><a href="/ranking/" class="whitespace-nowrap hover:text-white">六维专项实力排行榜</a></li>
+              <li><a href="/tier-list/" class="whitespace-nowrap hover:text-white">三梯队稳定机场分层</a></li>
+              <li><a href="/database/" class="whitespace-nowrap hover:text-white">套餐定价与流量大全</a></li>
             </ul>
           </div>
 
@@ -260,7 +257,7 @@ const ribbonLinks = [
             </div>
             <ul class="mt-3 space-y-2 text-xs">
               <li><a href="/methodology/" class="whitespace-nowrap hover:text-white">评分公式与评测口径</a></li>
-              <li><a href="/about/" class="whitespace-nowrap hover:text-white">关于评测局</a></li>
+              <li><a href="/about/" class="whitespace-nowrap hover:text-white">关于本站</a></li>
               <li><a href="/changelog/" class="whitespace-nowrap hover:text-white">2027 数据修订日志</a></li>
               <li><a href="/disclaimer/" class="whitespace-nowrap hover:text-white">合规声明与合作披露</a></li>
               <li><a href="/sitemap.xml" class="whitespace-nowrap hover:text-white">站点地图 (sitemap.xml)</a></li>

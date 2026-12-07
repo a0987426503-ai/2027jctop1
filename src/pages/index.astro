@@ -47,7 +47,7 @@ const homeSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: '2027 节点评测局综合基准榜',
+    name: `${gazetteSite.site_name} 2027 机场推荐综合榜单`,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: evaluatedProviders.length,
     itemListElement: evaluatedProviders.slice(0, 10).map((item, idx) => ({
@@ -103,8 +103,8 @@ const faqList = [
 ---
 
 <GazetteFrame
-  title={gazetteSite.site_name}
-  description={gazetteSite.site_tagline}
+  title="2027 机场推荐总榜：稳定高速专线与高性价比好用梯子实测"
+  description="2027 机场推荐权威参考，精选 20 家稳定靠谱的 IEPL/IPLC 专线机场与高性价比梯子，涵盖月付门槛、每 GB 单价精算、六维量化榜单与多客户端教程。"
   canonicalPath="/"
   jumpAnchors={jumpAnchors}
   schemas={homeSchemas}
@@ -177,7 +177,7 @@ const faqList = [
           </div>
 
           <h1 class="text-2xl font-extrabold leading-snug tracking-tight text-[#191D16] sm:text-3xl">
-            2027 节点评测局：专线规格、套餐单价与场景选型全库
+            2027 机场推荐：稳定专线实测、单价对比与靠谱选型总览
           </h1>
 
           <p class="text-sm leading-relaxed text-[#384031]">
@@ -201,12 +201,12 @@ const faqList = [
         </div>
       </div>
 
-      <!-- 中 5 列：首屏中心位交互式参数速筛台（全量 DOM 通过 AffiliateLink.astro 静态生成） -->
+      <!-- 中 5 列：首屏中心位交互式速筛台（全量 DOM 通过 AffiliateLink.astro 静态生成） -->
       <div class="flex flex-col justify-between border border-[#CFD3C4] bg-white p-5 sm:p-6 lg:col-span-5">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8DF] pb-3">
             <h2 class="text-base font-extrabold text-[#191D16]">
-              实时参数速筛工作台
+              2027 好用机场推荐实时速筛
             </h2>
             <span class="font-mono text-[11px] font-semibold text-[#4A5D23] whitespace-nowrap">
               即时过滤前 5 名
@@ -321,10 +321,10 @@ const faqList = [
     <div class="flex flex-col gap-3 border-b border-[#E6E8DF] pb-4 md:flex-row md:items-center md:justify-between">
       <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-[#4A5D23] whitespace-nowrap">
-          FULL CATALOG MATRIX · 2027-01-01
+          2027 FEATURED PROVIDERS · 2027-01-01
         </div>
         <h2 class="mt-1 text-xl font-extrabold text-[#191D16]">
-          一、20 家在售服务商全库横排参数索引表
+          一、2027 精选 20 家机场推荐全览对比表
         </h2>
       </div>
 
@@ -441,7 +441,7 @@ const faqList = [
     <div class="border border-[#CFD3C4] bg-white p-5 sm:p-6 lg:col-span-7">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8DF] pb-3">
         <h2 class="text-lg font-extrabold text-[#191D16]">
-          二、八大高频场景选型专题
+          二、八大场景稳定机场推荐专题
         </h2>
         <a href="/recommend/" class="text-xs font-bold text-[#4A5D23] whitespace-nowrap hover:underline">
           查看全部专题 →
@@ -477,7 +477,7 @@ const faqList = [
     <div class="border border-[#CFD3C4] bg-white p-5 sm:p-6 lg:col-span-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8DF] pb-3">
         <h2 class="text-lg font-extrabold text-[#191D16]">
-          三、主流客户端内核适配库
+          三、主流客户端内核适配教程
         </h2>
         <a href="/clients/" class="text-xs font-bold text-[#4A5D23] whitespace-nowrap hover:underline">
           客户端总览 →
@@ -519,7 +519,7 @@ const faqList = [
           FEATURED BENCHMARK ROSTER
         </div>
         <h2 class="mt-0.5 text-xl font-extrabold text-[#191D16]">
-          四、六大基准主力服务商双栏精评对照
+          四、2027 靠谱主力机场推荐双栏精评
         </h2>
       </div>
       <a href="/providers/" class="text-xs font-bold text-[#4A5D23] whitespace-nowrap hover:underline">
@@ -603,12 +603,12 @@ const faqList = [
     </div>
   </section>
 
-  <!-- 五、交互式六维专项榜 Tab + 三梯队分层清单 -->
+  <!-- 五、交互式六维专项榜 Tab + 三梯队分层板块 -->
   <section id="gz-tiers-boards" class="scroll-mt-16 grid gap-6 lg:grid-cols-12">
     <div class="border border-[#CFD3C4] bg-white p-5 sm:p-6 lg:col-span-7">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8DF] pb-3">
         <h2 class="text-lg font-extrabold text-[#191D16]">
-          五、六维量化榜单速切面板
+          五、六维量化机场推荐榜单速览
         </h2>
         <a href="/ranking/" class="text-xs font-bold text-[#4A5D23] whitespace-nowrap hover:underline">
           展开全部 6 榜 →
@@ -680,7 +680,7 @@ const faqList = [
     <div class="border border-[#CFD3C4] bg-white p-5 sm:p-6 lg:col-span-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8DF] pb-3">
         <h2 class="text-lg font-extrabold text-[#191D16]">
-          三梯队稳健分层结构
+          三梯队稳健分层推荐
         </h2>
         <a href="/tier-list/" class="text-xs font-bold text-[#4A5D23] whitespace-nowrap hover:underline">
           完整梯队墙 →
@@ -746,7 +746,7 @@ const faqList = [
   <section id="gz-rules-faq" class="scroll-mt-16 space-y-5">
     <div class="border border-[#CFD3C4] bg-white p-5 sm:p-6">
       <h2 class="text-lg font-extrabold text-[#191D16]">
-        六、2027 下单验线四步纪律与常见疑问
+        六、2027 机场推荐下单验线纪律与常见问题
       </h2>
 
       <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

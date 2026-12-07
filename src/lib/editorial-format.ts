@@ -29,7 +29,7 @@ export function formatYuanPrice(value: number | null | undefined): string {
 }
 
 export function formatUnitCost(value: number | null | undefined): string {
-  if (value === null || value === undefined || value <= 0) return '按官网规格';
+  if (value === null || value === undefined || value <= 0) return '以官网为准';
   return `¥${value.toFixed(2)}/GB`;
 }
 

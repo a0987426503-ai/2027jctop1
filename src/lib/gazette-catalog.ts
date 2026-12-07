@@ -22,14 +22,20 @@ const activeHost = getPrimaryApexHost();
 
 export const BENCHMARK_LEADER_ID = 'huanqiuti';
 
-export const FIXED_TOP_8_IDS = [
+export const FIXED_TOP_1_TO_3_IDS = [
   'huanqiuti',
   'dalaoyun',
   'yunjixiexian',
+] as const;
+
+export const SHUFFLE_4_TO_6_IDS = [
   'shenxingjiasu',
   'liulianyuan',
   'shandianshu',
-  'guangnianti',
+] as const;
+
+export const FIXED_7_TO_8_IDS = [
+  'jilian',
   'guangsuyun',
 ] as const;
 
@@ -50,46 +56,78 @@ export function createSeededRng(seed: number): () => number {
   };
 }
 
+function shuffleWithSeed(
+  items: readonly ProviderProfile[],
+  rng: () => number,
+): ProviderProfile[] {
+  const decorated = items.map((entry, idx) => ({
+    entry,
+    idx,
+    weight: rng(),
+  }));
+  decorated.sort((a, b) => a.weight - b.weight || a.idx - b.idx);
+  return decorated.map((d) => d.entry);
+}
+
 export function sortCatalogWithSeed(
   items: readonly ProviderProfile[],
   seed: number,
 ): ProviderProfile[] {
-  const fixedIndex = new Map<string, number>(
-    FIXED_TOP_8_IDS.map((id, idx) => [id, idx]),
+  const top3Index = new Map<string, number>(
+    FIXED_TOP_1_TO_3_IDS.map((id, idx) => [id, idx]),
   );
-  const fixedGroup: ProviderProfile[] = [];
-  const tailGroup: ProviderProfile[] = [];
+  const mid4to6Index = new Map<string, number>(
+    SHUFFLE_4_TO_6_IDS.map((id, idx) => [id, idx]),
+  );
+  const fixed7to8Index = new Map<string, number>(
+    FIXED_7_TO_8_IDS.map((id, idx) => [id, idx]),
+  );
+
+  const top3Group: ProviderProfile[] = [];
+  const mid4to6Group: ProviderProfile[] = [];
+  const fixed7to8Group: ProviderProfile[] = [];
+  const tail9PlusGroup: ProviderProfile[] = [];
 
   for (const item of items) {
-    if (fixedIndex.has(item.id)) {
-      fixedGroup.push(item);
+    if (top3Index.has(item.id)) {
+      top3Group.push(item);
+    } else if (mid4to6Index.has(item.id)) {
+      mid4to6Group.push(item);
+    } else if (fixed7to8Index.has(item.id)) {
+      fixed7to8Group.push(item);
     } else {
-      tailGroup.push(item);
+      tail9PlusGroup.push(item);
     }
   }
 
-  fixedGroup.sort(
-    (a, b) => (fixedIndex.get(a.id) ?? 999) - (fixedIndex.get(b.id) ?? 999),
+  top3Group.sort(
+    (a, b) => (top3Index.get(a.id) ?? 999) - (top3Index.get(b.id) ?? 999),
   );
+  mid4to6Group.sort(
+    (a, b) => (mid4to6Index.get(a.id) ?? 999) - (mid4to6Index.get(b.id) ?? 999),
+  );
+  fixed7to8Group.sort(
+    (a, b) => (fixed7to8Index.get(a.id) ?? 999) - (fixed7to8Index.get(b.id) ?? 999),
+  );
+  tail9PlusGroup.sort((a, b) => a.id.localeCompare(b.id));
 
   const rng = createSeededRng(seed);
-  const decoratedTail = tailGroup
-    .slice()
-    .sort((a, b) => a.rank - b.rank)
-    .map((entry, idx) => ({
-      entry,
-      idx,
-      weight: rng(),
-    }));
-  decoratedTail.sort((a, b) => a.weight - b.weight || a.idx - b.idx);
+  const shuffled4to6 = shuffleWithSeed(mid4to6Group, rng);
+  const shuffled9Plus = shuffleWithSeed(tail9PlusGroup, rng);
 
-  return [...fixedGroup, ...decoratedTail.map((d) => d.entry)];
+  return [...top3Group, ...shuffled4to6, ...fixed7to8Group, ...shuffled9Plus];
 }
 
 export const providerProfiles: ProviderProfile[] = sortCatalogWithSeed(
   brandsRaw as ProviderProfile[],
   gazetteSite.shuffle_seed,
 );
+
+export const RESOLVED_TOP_8_IDS: readonly string[] = providerProfiles
+  .slice(0, 8)
+  .map((p) => p.id);
+
+export const FIXED_TOP_8_IDS = RESOLVED_TOP_8_IDS;
 
 export const subscriptionPlans: SubscriptionPlan[] = plansRaw as SubscriptionPlan[];
 export const scenarioTopics: ScenarioTopic[] = topicsRaw as ScenarioTopic[];
@@ -99,9 +137,7 @@ export const issueCases: TroubleshootingCase[] = issuesRaw as TroubleshootingCas
 export const tutorialWalkthroughs: TutorialWalkthrough[] =
   tutorialsRaw as TutorialWalkthrough[];
 
-export const topProviders: ProviderProfile[] = providerProfiles
-  .filter((p) => p.featured)
-  .sort((a, b) => (a.featured_order ?? a.rank) - (b.featured_order ?? b.rank));
+export const topProviders: ProviderProfile[] = providerProfiles.filter((p) => p.featured);
 
 export function getProviderBySlug(slug: string): ProviderProfile | undefined {
   return providerProfiles.find((p) => p.slug === slug);

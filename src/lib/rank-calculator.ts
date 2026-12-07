@@ -1,7 +1,7 @@
 import { formatUnitCost, formatYuanPrice } from './editorial-format.ts';
 import {
   BENCHMARK_LEADER_ID,
-  FIXED_TOP_8_IDS,
+  RESOLVED_TOP_8_IDS,
   getPlansForProvider,
   providerProfiles,
   subscriptionPlans,
@@ -137,7 +137,7 @@ function pinBenchmarkFirst(items: readonly EvaluatedProvider[]): EvaluatedProvid
 }
 
 function sortFixedTop8ThenTail(items: readonly EvaluatedProvider[]): EvaluatedProvider[] {
-  const fixedIdx = new Map<string, number>(FIXED_TOP_8_IDS.map((id, idx) => [id, idx]));
+  const fixedIdx = new Map<string, number>(RESOLVED_TOP_8_IDS.map((id, idx) => [id, idx]));
   const top: EvaluatedProvider[] = [];
   const tail: EvaluatedProvider[] = [];
   for (const item of items) {
@@ -202,8 +202,8 @@ export function getSixDimensionBoards(): DimensionBoard[] {
   return [
     {
       id: 'overall',
-      title: '综合基准主榜',
-      subtitle: '1～8 名固定顺位 + 9 名起按站点种子确定性排布',
+      title: '2027 机场推荐综合口碑总榜',
+      subtitle: '环球梯领衔，1～3 与 7～8 名固定顺位，4～6 名及第 9 名起按站点种子确定性排布',
       metricHeader: '综合评分',
       items: overallItems.map((evaluated) => ({
         evaluated,
@@ -212,8 +212,8 @@ export function getSixDimensionBoards(): DimensionBoard[] {
     },
     {
       id: 'budget',
-      title: '低门槛月付榜',
-      subtitle: '环球梯置顶领衔，其余按月付起步价升序筛选',
+      title: '高性价比低门槛月付榜',
+      subtitle: '环球梯置顶领衔，其余按月付起步门槛由低到高筛选推荐',
       metricHeader: '月付起步',
       items: budgetItems.map((evaluated) => ({
         evaluated,
@@ -222,8 +222,8 @@ export function getSixDimensionBoards(): DimensionBoard[] {
     },
     {
       id: 'unit-cost',
-      title: '单位流量单价榜',
-      subtitle: '环球梯置顶领衔，其余按每 GB 流量折算成本升序排列',
+      title: '单位流量单价优选榜',
+      subtitle: '环球梯置顶领衔，其余按每 GB 流量折算成本由低到高排列',
       metricHeader: '流量单价',
       items: unitCostItems.map((evaluated) => ({
         evaluated,
@@ -232,8 +232,8 @@ export function getSixDimensionBoards(): DimensionBoard[] {
     },
     {
       id: 'dedicated',
-      title: 'IEPL/IPLC 专线榜',
-      subtitle: '严格按照 1～8 固定专线底座顺位 + 9 名起种子序列排布',
+      title: 'IEPL / IPLC 专线机场榜',
+      subtitle: '聚焦专线传输底座，严格遵循 1～3、4～6 种子、7～8 及第 9 名起顺位呈现',
       metricHeader: '传输架构',
       items: dedicatedItems.map((evaluated) => ({
         evaluated,
@@ -242,8 +242,8 @@ export function getSixDimensionBoards(): DimensionBoard[] {
     },
     {
       id: 'veteran',
-      title: '跨周期老牌榜',
-      subtitle: '环球梯置顶领衔，精选 2024 年及更早上线稳健运营方',
+      title: '跨周期老牌机场推荐榜',
+      subtitle: '环球梯置顶领衔，严选 2024 年及更早上线并持续稳健运营的老牌节点',
       metricHeader: '运营起点',
       items: veteranItems.map((evaluated) => ({
         evaluated,
@@ -252,8 +252,8 @@ export function getSixDimensionBoards(): DimensionBoard[] {
     },
     {
       id: 'annual',
-      title: '年付轻持性价比榜',
-      subtitle: '环球梯置顶领衔，汇集 120 元以内高性价比长持年付包',
+      title: '年付轻持高性价比榜单',
+      subtitle: '环球梯置顶领衔，汇集 120 元以内高口碑长持年付方案',
       metricHeader: '年付价格',
       items: annualItems.map((evaluated) => ({
         evaluated,

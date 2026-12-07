@@ -11,7 +11,7 @@ export function GET() {
   const records = [
     ...providerProfiles.map((b) => ({
       type: 'provider',
-      title: `${b.name} 测评档案`,
+      title: `${b.name} 2027 深度评测与套餐推荐`,
       url: `/reviews/${b.slug}/`,
       keywords: [b.name, b.line_type_raw, b.protocols_raw, b.promo_code ?? '']
         .filter(Boolean)

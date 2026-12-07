@@ -6,22 +6,22 @@ import { evaluatedProviders } from '../../lib/rank-calculator.ts';
 
 const breadcrumbs = [
   { label: '首页总览', href: '/' },
-  { label: '全库对比表' },
+  { label: '机场推荐全览' },
 ];
 ---
 
 <GazetteFrame
-  title="2027 全库 20 家机场服务商规格对比"
-  description="完整收录 2027 年在售 20 家服务商的 IEPL/IPLC 专线架构、起步月付、单 GB 折算价、协议栈与优惠码。"
+  title="2027 机场推荐大全：20 家稳定靠谱专线机场对比"
+  description="完整收录 2027 机场推荐 20 家在售服务商，横向对比 IEPL/IPLC 专线架构、月付门槛、每 GB 单价、协议兼容与专属优惠码。"
   canonicalPath="/providers/"
   breadcrumbs={breadcrumbs}
 >
   <section class="border border-[#CFD3C4] bg-white p-6">
     <h1 class="text-2xl font-extrabold text-[#191D16]">
-      2027 全库 {evaluatedProviders.length} 家服务商规格对比总表
+      2027 机场推荐大全：20 家稳定高速服务商横向对比
     </h1>
     <p class="mt-2 text-sm text-[#384031]">
-      逐家核对公开上线年份、专线传输类型、起步月付价格、单位流量单价及在售协议支持（1～8 名固定基准顺位，9 名起按站点种子排布）。
+      逐家核对上线年份、IEPL/IPLC 专线架构、起步月付门槛、单位流量单价及协议支持（1～3 与 7～8 名固定顺位，4～6 名及第 9 名起按站点种子确定性排布）。
     </p>
 
     <div class="gazette-scroll-x mt-5">
