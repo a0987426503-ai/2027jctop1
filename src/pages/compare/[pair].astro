@@ -1,0 +1,128 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { formatUnitCost, formatYuanPrice } from '../../lib/editorial-format.ts';
+import { buildCompareMatchups } from '../../lib/gazette-catalog.ts';
+import { getEvaluatedProvider } from '../../lib/rank-calculator.ts';
+
+export function getStaticPaths() {
+  return buildCompareMatchups().map((m) => ({
+    params: { pair: m.pair },
+  }));
+}
+
+const { pair } = Astro.params;
+const match = buildCompareMatchups().find((m) => m.pair === pair);
+if (!match) {
+  throw new Error(`未找到对比组合: ${pair}`);
+}
+
+const leftEval = getEvaluatedProvider(match.left.slug)!;
+const rightEval = getEvaluatedProvider(match.right.slug)!;
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '1v1 评测对照', href: '/compare/' },
+  { label: `${match.left.name} vs ${match.right.name}` },
+];
+
+const rows = [
+  { label: '综合顺位', a: `#${leftEval.effectiveRank}`, b: `#${rightEval.effectiveRank}` },
+  { label: '传输底座', a: leftEval.brand.line_type_raw, b: rightEval.brand.line_type_raw },
+  { label: '协议栈', a: leftEval.brand.protocols_raw, b: rightEval.brand.protocols_raw },
+  {
+    label: '起步月付',
+    a: formatYuanPrice(leftEval.effectiveMonthlyPrice),
+    b: formatYuanPrice(rightEval.effectiveMonthlyPrice),
+  },
+  {
+    label: '每 GB 单价',
+    a: formatUnitCost(leftEval.effectiveUnitCostPerGb),
+    b: formatUnitCost(rightEval.effectiveUnitCostPerGb),
+  },
+  {
+    label: '优惠码',
+    a: leftEval.brand.promo_code || '官网直享',
+    b: rightEval.brand.promo_code || '官网直享',
+  },
+  {
+    label: '综合量化分',
+    a: `${leftEval.compositeScore}`,
+    b: `${rightEval.compositeScore}`,
+  },
+];
+---
+
+<GazetteFrame
+  title={`${match.left.name} vs ${match.right.name} 2027 参数对比`}
+  description={`横向对比 ${match.left.name} 与 ${match.right.name} 的专线类型、起步月付价格、单位流量成本及适用场景。`}
+  canonicalPath={`/compare/${pair}/`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border border-[#CFD3C4] bg-white p-6">
+    <h1 class="text-2xl font-extrabold text-[#191D16]">
+      {match.left.name} vs {match.right.name}：2027 核心参数对照
+    </h1>
+
+    <div class="gazette-scroll-x mt-5">
+      <table class="w-full min-w-[640px] border-collapse text-left text-xs">
+        <thead>
+          <tr class="border-b-2 border-[#1E2419] bg-[#E6E8DF] text-[#191D16]">
+            <th class="px-4 py-3 font-extrabold whitespace-nowrap">核对维度</th>
+            <th class="px-4 py-3 font-extrabold whitespace-nowrap">{leftEval.brand.name}</th>
+            <th class="px-4 py-3 font-extrabold whitespace-nowrap">{rightEval.brand.name}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E6E8DF]">
+          {rows.map((r) => (
+            <tr>
+              <td class="px-4 py-3 font-bold text-[#616B58] whitespace-nowrap">{r.label}</td>
+              <td class="px-4 py-3 font-semibold text-[#191D16] whitespace-nowrap">{r.a}</td>
+              <td class="px-4 py-3 font-semibold text-[#191D16] whitespace-nowrap">{r.b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-4">
+        <div class="text-sm font-extrabold text-[#191D16]">{leftEval.brand.name}</div>
+        <p class="mt-1.5 text-xs text-[#384031]">{leftEval.brand.plans_summary}</p>
+        <div class="mt-3 flex gap-2">
+          <a
+            href={`/reviews/${leftEval.brand.slug}/`}
+            class="border border-[#AEB5A0] bg-white px-3 py-1.5 text-xs font-semibold text-[#191D16] whitespace-nowrap"
+          >
+            查看档案
+          </a>
+          <AffiliateLink
+            href={leftEval.brand.affiliate_url}
+            class="bg-[#4A5D23] px-3 py-1.5 text-xs font-bold text-white"
+          >
+            官网直达
+          </AffiliateLink>
+        </div>
+      </div>
+
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-4">
+        <div class="text-sm font-extrabold text-[#191D16]">{rightEval.brand.name}</div>
+        <p class="mt-1.5 text-xs text-[#384031]">{rightEval.brand.plans_summary}</p>
+        <div class="mt-3 flex gap-2">
+          <a
+            href={`/reviews/${rightEval.brand.slug}/`}
+            class="border border-[#AEB5A0] bg-white px-3 py-1.5 text-xs font-semibold text-[#191D16] whitespace-nowrap"
+          >
+            查看档案
+          </a>
+          <AffiliateLink
+            href={rightEval.brand.affiliate_url}
+            class="bg-[#4A5D23] px-3 py-1.5 text-xs font-bold text-white"
+          >
+            官网直达
+          </AffiliateLink>
+        </div>
+      </div>
+    </div>
+  </section>
+</GazetteFrame>

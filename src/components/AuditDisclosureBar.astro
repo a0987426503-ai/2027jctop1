@@ -1,0 +1,36 @@
+---
+import { gazetteSite } from '../lib/gazette-catalog.ts';
+---
+
+<section
+  aria-label={gazetteSite.ui_meta.disclosure_title}
+  class="border border-[#CFD3C4] bg-[#E6E8DF] p-5 sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#CFD3C4] pb-3">
+    <h2 class="text-sm font-extrabold text-[#191D16]">
+      {gazetteSite.ui_meta.disclosure_title}
+    </h2>
+    <span class="bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#4A5D23] whitespace-nowrap">
+      核验基准日期：{gazetteSite.data_updated_at}
+    </span>
+  </div>
+
+  <div class="mt-4 grid gap-4 text-xs leading-relaxed text-[#384031] md:grid-cols-2">
+    <p>
+      <strong class="text-[#191D16]">独立核验准则：</strong>
+      {gazetteSite.disclosure.neutrality_statement}
+    </p>
+    <p>
+      <strong class="text-[#191D16]">合作链接说明：</strong>
+      {gazetteSite.disclosure.affiliate_disclosure}
+    </p>
+    <p>
+      <strong class="text-[#191D16]">数据演算机制：</strong>
+      {gazetteSite.disclosure.methodology_note}
+    </p>
+    <p>
+      <strong class="text-[#191D16]">实测边界声明：</strong>
+      {gazetteSite.disclosure.no_fabrication_policy}
+    </p>
+  </div>
+</section>

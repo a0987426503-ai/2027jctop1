@@ -1,0 +1,93 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { formatUnitCost, formatYuanPrice } from '../../lib/editorial-format.ts';
+import { evaluatedProviders } from '../../lib/rank-calculator.ts';
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '全库对比表' },
+];
+---
+
+<GazetteFrame
+  title="2027 全库 20 家机场服务商规格对比"
+  description="完整收录 2027 年在售 20 家服务商的 IEPL/IPLC 专线架构、起步月付、单 GB 折算价、协议栈与优惠码。"
+  canonicalPath="/providers/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border border-[#CFD3C4] bg-white p-6">
+    <h1 class="text-2xl font-extrabold text-[#191D16]">
+      2027 全库 {evaluatedProviders.length} 家服务商规格对比总表
+    </h1>
+    <p class="mt-2 text-sm text-[#384031]">
+      逐家核对公开上线年份、专线传输类型、起步月付价格、单位流量单价及在售协议支持（1～8 名固定基准顺位，9 名起按站点种子排布）。
+    </p>
+
+    <div class="gazette-scroll-x mt-5">
+      <table class="w-full min-w-[980px] border-collapse text-left text-xs">
+        <thead>
+          <tr class="border-b-2 border-[#1E2419] bg-[#E6E8DF] text-[#191D16]">
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">顺位</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">服务商</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">专线架构</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">起步月付</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">每 GB 单价</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">协议</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">优惠码</th>
+            <th class="px-3 py-3 font-extrabold whitespace-nowrap">套餐概览</th>
+            <th class="px-3 py-3 text-right font-extrabold whitespace-nowrap">操作</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E6E8DF]">
+          {evaluatedProviders.map((item) => (
+            <tr class="hover:bg-[#F2F3EE]/60">
+              <td class="px-3 py-3 font-mono font-bold text-[#4A5D23] whitespace-nowrap">
+                #{item.effectiveRank}
+              </td>
+              <td class="px-3 py-3 font-extrabold text-[#191D16] whitespace-nowrap">
+                <a href={`/reviews/${item.brand.slug}/`} class="hover:text-[#4A5D23] hover:underline">
+                  {item.brand.name}
+                </a>
+              </td>
+              <td class="px-3 py-3 whitespace-nowrap">
+                <span class="bg-[#EEF2E4] px-2 py-0.5 text-[11px] font-semibold text-[#374619] whitespace-nowrap">
+                  {item.brand.line_type_raw}
+                </span>
+              </td>
+              <td class="px-3 py-3 font-mono font-bold text-[#191D16] tabular-nums whitespace-nowrap">
+                {formatYuanPrice(item.effectiveMonthlyPrice)}
+              </td>
+              <td class="px-3 py-3 font-mono text-[#384031] tabular-nums whitespace-nowrap">
+                {formatUnitCost(item.effectiveUnitCostPerGb)}
+              </td>
+              <td class="px-3 py-3 font-mono text-[#384031] whitespace-nowrap">
+                {item.brand.protocols_raw}
+              </td>
+              <td class="px-3 py-3 font-mono whitespace-nowrap">
+                {item.brand.promo_code ? (
+                  <span class="bg-[#FEF9C3] px-2 py-0.5 font-bold text-[#854D0E] whitespace-nowrap">
+                    {item.brand.promo_code}
+                  </span>
+                ) : (
+                  <span class="text-[#616B58] whitespace-nowrap">官网直享</span>
+                )}
+              </td>
+              <td class="max-w-xs px-3 py-3 text-[11px] text-[#384031]">
+                {item.brand.plans_summary}
+              </td>
+              <td class="px-3 py-3 text-right whitespace-nowrap">
+                <AffiliateLink
+                  href={item.brand.affiliate_url}
+                  class="bg-[#4A5D23] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#374619]"
+                >
+                  官网
+                </AffiliateLink>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteFrame>

@@ -1,0 +1,27 @@
+---
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { gazetteSite } from '../../lib/gazette-catalog.ts';
+import { catalogMetrics } from '../../lib/rank-calculator.ts';
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '修订日志' },
+];
+---
+
+<GazetteFrame
+  title="2027 数据修订与版本日志"
+  description="记录 2027 节点评测局的全库参数核对、算法修订与专题页面发布时间线。"
+  canonicalPath="/changelog/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border border-[#CFD3C4] bg-white p-6 space-y-4">
+    <h1 class="text-2xl font-extrabold text-[#191D16]">2027 数据修订与更新日志</h1>
+    <div class="border-l-4 border-[#4A5D23] bg-[#F2F3EE] p-4 text-xs leading-relaxed text-[#384031]">
+      <div class="font-mono font-extrabold text-[#4A5D23]">{gazetteSite.data_updated_at} · v2027.1</div>
+      <p class="mt-1">
+        完成全站 2027 年度全新架构发布：上线 {catalogMetrics.totalBrands} 家服务商结构化档案、{catalogMetrics.totalPlans} 档套餐折算明细、八大高频场景专题、六维量化排行与六大客户端适配库。
+      </p>
+    </div>
+  </section>
+</GazetteFrame>

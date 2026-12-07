@@ -1,0 +1,79 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import { formatUnitCost, formatYuanPrice } from '../lib/editorial-format.ts';
+import type { EvaluatedProvider } from '../types/gazette.ts';
+
+interface Props {
+  entry: EvaluatedProvider;
+  heading?: string;
+}
+
+const { entry, heading = '首席基准参考档案' } = Astro.props;
+const { brand, effectiveRank } = entry;
+---
+
+<aside class="flex h-full flex-col justify-between border border-[#1E2419] bg-[#1E2419] p-5 text-white">
+  <div class="space-y-3.5">
+    <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3 text-xs">
+      <span class="bg-[#4A5D23] px-2.5 py-0.5 font-bold text-white whitespace-nowrap">
+        {heading}
+      </span>
+      <span class="font-mono text-[#D9DDD0] whitespace-nowrap">
+        #{effectiveRank} · {brand.launched_year ?? 2027} 年上线
+      </span>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-extrabold tracking-tight text-white">
+        <a href={`/reviews/${brand.slug}/`} class="hover:underline underline-offset-4">
+          {brand.name}
+        </a>
+      </h2>
+      <p class="mt-1.5 text-xs leading-relaxed text-[#D9DDD0]">
+        {brand.highlight_summary}
+      </p>
+    </div>
+
+    <dl class="grid grid-cols-2 gap-2.5 border-y border-white/15 py-3 text-xs">
+      <div>
+        <dt class="text-[#AEB5A0] whitespace-nowrap">起步月付</dt>
+        <dd class="mt-0.5 font-mono text-base font-extrabold text-white tabular-nums whitespace-nowrap">
+          {formatYuanPrice(entry.effectiveMonthlyPrice)}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-[#AEB5A0] whitespace-nowrap">每 GB 单价</dt>
+        <dd class="mt-0.5 font-mono text-base font-extrabold text-[#FEF9C3] tabular-nums whitespace-nowrap">
+          {formatUnitCost(entry.effectiveUnitCostPerGb)}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-[#AEB5A0] whitespace-nowrap">专线架构</dt>
+        <dd class="mt-0.5 font-semibold text-white whitespace-nowrap">
+          {brand.line_type_raw}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-[#AEB5A0] whitespace-nowrap">专属优惠码</dt>
+        <dd class="mt-0.5 font-mono font-bold text-[#FEF9C3] whitespace-nowrap">
+          {brand.promo_code || '官网直降'}
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="mt-4 flex flex-col gap-2">
+    <AffiliateLink
+      href={brand.affiliate_url}
+      class="w-full bg-[#4A5D23] px-4 py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-[#5E762D]"
+    >
+      直达 {brand.name} 官网核验
+    </AffiliateLink>
+    <a
+      href={`/reviews/${brand.slug}/`}
+      class="inline-flex w-full items-center justify-center border border-white/25 bg-white/5 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-white/15"
+    >
+      阅读单品详细测评
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,37 @@
+---
+import { gazetteSite } from '../lib/gazette-catalog.ts';
+import type { BreadcrumbNode, LdJsonObject } from '../types/gazette.ts';
+
+interface Props {
+  breadcrumbs?: BreadcrumbNode[];
+  schemas?: LdJsonObject[];
+  pageUrl: string;
+}
+
+const { breadcrumbs = [], schemas = [], pageUrl } = Astro.props;
+const baseOrigin = gazetteSite.base_url.replace(/\/$/, '');
+
+const crumbSchema: LdJsonObject | null =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((node, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: node.label,
+          item: node.href
+            ? `${baseOrigin}${node.href.startsWith('/') ? node.href : `/${node.href}`}`
+            : pageUrl,
+        })),
+      }
+    : null;
+
+const mergedSchemas = crumbSchema ? [crumbSchema, ...schemas] : schemas;
+---
+
+{
+  mergedSchemas.map((item) => (
+    <script type="application/ld+json" set:html={JSON.stringify(item)} />
+  ))
+}

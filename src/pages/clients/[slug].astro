@@ -1,0 +1,46 @@
+---
+import LongformEssayLayout from '../../components/LongformEssayLayout.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { clientApps, getClientBySlug } from '../../lib/gazette-catalog.ts';
+
+export function getStaticPaths() {
+  return clientApps.map((c) => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params;
+const app = getClientBySlug(slug);
+if (!app) {
+  throw new Error(`未找到客户端文档: ${slug}`);
+}
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '客户端适配', href: '/clients/' },
+  { label: app.name },
+];
+---
+
+<GazetteFrame
+  title={app.title}
+  description={app.summary}
+  canonicalPath={`/clients/${app.slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+>
+  <LongformEssayLayout
+    title={app.title}
+    category={`客户端 · ${app.platforms.join('/')}`}
+    updatedAt={app.updated_at}
+    summary={app.summary}
+    coreTakeaway={app.core_takeaway}
+    sections={app.sections}
+    faqs={app.faqs ?? []}
+    keywords={[...app.supported_protocols, ...app.target_keywords]}
+    relatedLinks={[
+      { label: '2027 综合排行榜', href: '/ranking/' },
+      { label: 'IEPL/IPLC 专线专题', href: '/recommend/iepl/' },
+      { label: 'VLESS/Trojan 兼容专题', href: '/recommend/trojan/' },
+      { label: '订阅排障手册', href: '/issues/' },
+    ]}
+  />
+</GazetteFrame>

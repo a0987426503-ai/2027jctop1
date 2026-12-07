@@ -1,0 +1,58 @@
+---
+import LongformEssayLayout from '../../components/LongformEssayLayout.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import {
+  editorialGuides,
+  getGuideBySlug,
+  getTutorialBySlug,
+  tutorialWalkthroughs,
+} from '../../lib/gazette-catalog.ts';
+
+export function getStaticPaths() {
+  return [
+    ...editorialGuides.map((g) => ({ params: { slug: g.slug } })),
+    ...tutorialWalkthroughs.map((t) => ({ params: { slug: t.slug } })),
+  ];
+}
+
+const { slug } = Astro.params;
+const guide = getGuideBySlug(slug);
+const tutorial = getTutorialBySlug(slug);
+const doc = guide ?? tutorial;
+
+if (!doc) {
+  throw new Error(`未找到指南或教程: ${slug}`);
+}
+
+const category = guide ? guide.category : `${tutorial!.difficulty}实操教程`;
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '选型指南', href: '/guides/' },
+  { label: doc.title },
+];
+---
+
+<GazetteFrame
+  title={doc.title}
+  description={doc.summary}
+  canonicalPath={`/guides/${doc.slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+>
+  <LongformEssayLayout
+    title={doc.title}
+    category={category}
+    updatedAt={doc.updated_at}
+    summary={doc.summary}
+    coreTakeaway={doc.core_takeaway}
+    sections={doc.sections}
+    faqs={doc.faqs ?? []}
+    keywords={doc.target_keywords}
+    relatedLinks={[
+      { label: '2027 稳定机场榜', href: '/ranking/' },
+      { label: '20 元内轻预算专题', href: '/recommend/budget/' },
+      { label: '高性价比年付专题', href: '/recommend/annual/' },
+      { label: '老牌稳定节点专题', href: '/recommend/veteran/' },
+    ]}
+  />
+</GazetteFrame>

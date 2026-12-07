@@ -1,0 +1,277 @@
+---
+import '../styles/moss-gazette.css';
+import StructuredMetaHead from '../components/StructuredMetaHead.astro';
+import { gazetteSite } from '../lib/gazette-catalog.ts';
+import { catalogMetrics } from '../lib/rank-calculator.ts';
+import type { BreadcrumbNode, LdJsonObject, QuickJumpAnchor } from '../types/gazette.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbNode[];
+  jumpAnchors?: QuickJumpAnchor[];
+  schemas?: LdJsonObject[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  breadcrumbs = [],
+  jumpAnchors = [],
+  schemas = [],
+  noindex = false,
+} = Astro.props;
+
+const baseOrigin = gazetteSite.base_url.replace(/\/$/, '');
+const normPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${baseOrigin}${normPath}`;
+const pageTitle = title.includes(gazetteSite.site_name)
+  ? title
+  : `${title} — ${gazetteSite.site_name}`;
+const isHome = normPath === '/';
+const currentPath = Astro.url.pathname;
+
+const ribbonLinks = [
+  { label: gazetteSite.ui_meta.nav_home_label, href: '/' },
+  { label: '全库对比表', href: '/providers/' },
+  { label: '六维专项榜', href: '/ranking/' },
+  { label: '1v1 评测对照', href: '/compare/' },
+  { label: '八大场景选型', href: '/recommend/' },
+  { label: '三梯队归档', href: '/tier-list/' },
+  { label: '套餐统计库', href: '/database/' },
+  { label: '选型指南', href: '/guides/' },
+  { label: '客户端适配', href: '/clients/' },
+  { label: '排障手册', href: '/issues/' },
+  { label: '评测方法论', href: '/methodology/' },
+];
+---
+
+<!doctype html>
+<html lang={gazetteSite.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${gazetteSite.site_name} RSS`}
+      href={`${baseOrigin}/feed.xml`}
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={gazetteSite.site_name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <StructuredMetaHead
+      breadcrumbs={!isHome ? breadcrumbs : []}
+      schemas={schemas}
+      pageUrl={canonicalUrl}
+    />
+    <slot name="head" />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-[#F2F3EE] text-[#191D16]">
+    <!-- 顶层宽幅报头 Masthead（非吸顶，随页滚动） -->
+    <header class="border-b border-[#CFD3C4] bg-white">
+      <div class="mx-auto flex max-w-[1340px] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/"
+            class="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap transition-opacity hover:opacity-90"
+          >
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-[#4A5D23] font-mono text-xs font-extrabold text-white whitespace-nowrap">
+              27
+            </span>
+            <span class="text-base font-extrabold tracking-tight text-[#191D16] whitespace-nowrap">
+              {gazetteSite.site_name}
+            </span>
+          </a>
+          <span class="border border-[#CFD3C4] bg-[#F2F3EE] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#4A5D23] whitespace-nowrap">
+            {gazetteSite.data_updated_at} 更新
+          </span>
+          <span class="hidden text-xs text-[#616B58] xl:inline-block whitespace-nowrap">
+            收录 {catalogMetrics.totalBrands} 家服务商 · {catalogMetrics.totalPlans} 档公开套餐
+          </span>
+        </div>
+
+        <form action="/search/" method="get" role="search" class="flex shrink-0 items-center gap-1.5">
+          <label for="gazette-search-input" class="sr-only">站内参数搜索</label>
+          <input
+            id="gazette-search-input"
+            type="search"
+            name="q"
+            placeholder="搜索机场 / 协议 / 优惠码"
+            class="w-44 border border-[#AEB5A0] bg-[#F2F3EE] px-3 py-1.5 text-xs text-[#191D16] placeholder-[#616B58] focus:border-[#4A5D23] focus:bg-white focus:outline-none sm:w-56"
+          />
+          <button
+            type="submit"
+            class="shrink-0 cursor-pointer bg-[#1E2419] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap transition-colors hover:bg-[#4A5D23]"
+          >
+            站内检索
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <!-- 吸顶细条功能导航带：左侧直接露出“首页总览”入口，全项强制 whitespace-nowrap -->
+    <div class="sticky top-0 z-40 border-b-2 border-[#4A5D23] bg-[#E6E8DF]/95 backdrop-blur-sm">
+      <nav
+        aria-label="主功能导航"
+        class="mx-auto flex max-w-[1340px] items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6"
+      >
+        {ribbonLinks.map((item) => {
+          const isRoot = item.href === '/';
+          const isActive = isRoot
+            ? currentPath === '/'
+            : currentPath.startsWith(item.href);
+
+          return (
+            <a
+              href={item.href}
+              class={`inline-flex shrink-0 items-center px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${
+                isRoot
+                  ? isActive
+                    ? 'bg-[#4A5D23] text-white'
+                    : 'bg-[#1E2419] text-white hover:bg-[#4A5D23]'
+                  : isActive
+                    ? 'bg-white text-[#4A5D23] ring-1 ring-[#4A5D23]'
+                    : 'bg-transparent text-[#191D16] hover:bg-white hover:text-[#4A5D23]'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+
+    <main class="mx-auto w-full max-w-[1340px] flex-1 space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+      {(breadcrumbs.length > 0 || jumpAnchors.length > 0) && (
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-[#CFD3C4] bg-white px-4 py-2.5 text-xs">
+          {breadcrumbs.length > 0 ? (
+            <nav aria-label="位置路径" class="flex flex-wrap items-center gap-1.5 text-[#616B58]">
+              {breadcrumbs.map((crumb, idx) => (
+                <>
+                  {idx > 0 && <span aria-hidden="true">/</span>}
+                  {crumb.href ? (
+                    <a
+                      href={crumb.href}
+                      class="font-medium text-[#384031] whitespace-nowrap hover:text-[#4A5D23]"
+                    >
+                      {crumb.label}
+                    </a>
+                  ) : (
+                    <span class="font-bold text-[#191D16] whitespace-nowrap">
+                      {crumb.label}
+                    </span>
+                  )}
+                </>
+              ))}
+            </nav>
+          ) : (
+            <span class="font-mono text-[11px] font-semibold text-[#4A5D23] whitespace-nowrap">
+              本页模块快览
+            </span>
+          )}
+
+          {jumpAnchors.length > 0 && (
+            <nav aria-label="页面锚点" class="flex flex-wrap items-center gap-1.5">
+              {jumpAnchors.map((anchor) => (
+                <a
+                  href={anchor.href}
+                  class="border border-[#CFD3C4] bg-[#F2F3EE] px-2.5 py-1 text-[11px] font-semibold text-[#384031] whitespace-nowrap transition-colors hover:border-[#4A5D23] hover:bg-[#EEF2E4] hover:text-[#4A5D23]"
+                >
+                  {anchor.label}
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
+      )}
+
+      <slot />
+    </main>
+
+    <!-- 四栏分类页脚矩阵 -->
+    <footer class="mt-12 border-t-2 border-[#1E2419] bg-[#1E2419] text-[#D9DDD0]">
+      <div class="mx-auto max-w-[1340px] px-4 py-10 sm:px-6">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#4A5D23] px-2 py-0.5 font-mono text-xs font-extrabold text-white whitespace-nowrap">
+                2027
+              </span>
+              <span class="text-sm font-extrabold text-white whitespace-nowrap">
+                {gazetteSite.site_name}
+              </span>
+            </div>
+            <p class="text-xs leading-relaxed text-[#AEB5A0]">
+              {gazetteSite.site_tagline}
+            </p>
+            <div class="pt-1 font-mono text-[11px] text-[#AEB5A0]">
+              更新基线：{gazetteSite.data_updated_at}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-white">
+              核心榜单与全库
+            </div>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/" class="whitespace-nowrap hover:text-white">首页总览</a></li>
+              <li><a href="/providers/" class="whitespace-nowrap hover:text-white">20 家服务商全库对比</a></li>
+              <li><a href="/ranking/" class="whitespace-nowrap hover:text-white">六维量化专项排行</a></li>
+              <li><a href="/tier-list/" class="whitespace-nowrap hover:text-white">三梯队稳健度分层</a></li>
+              <li><a href="/database/" class="whitespace-nowrap hover:text-white">套餐定价统计库</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-white">
+              选型专题与指南
+            </div>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/compare/" class="whitespace-nowrap hover:text-white">1v1 同档位横向对比</a></li>
+              <li><a href="/recommend/" class="whitespace-nowrap hover:text-white">八大高频场景选型</a></li>
+              <li><a href="/guides/" class="whitespace-nowrap hover:text-white">技术指南与选购教程</a></li>
+              <li><a href="/clients/" class="whitespace-nowrap hover:text-white">六大客户端适配库</a></li>
+              <li><a href="/issues/" class="whitespace-nowrap hover:text-white">常见网络排障手册</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-white">
+              评测治理与协议
+            </div>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/methodology/" class="whitespace-nowrap hover:text-white">评分公式与评测口径</a></li>
+              <li><a href="/about/" class="whitespace-nowrap hover:text-white">关于评测局</a></li>
+              <li><a href="/changelog/" class="whitespace-nowrap hover:text-white">2027 数据修订日志</a></li>
+              <li><a href="/disclaimer/" class="whitespace-nowrap hover:text-white">合规声明与合作披露</a></li>
+              <li><a href="/sitemap.xml" class="whitespace-nowrap hover:text-white">站点地图 (sitemap.xml)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-white/15 pt-5 text-[11px] leading-relaxed text-[#AEB5A0]">
+          {gazetteSite.disclosure.footer_disclaimer}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

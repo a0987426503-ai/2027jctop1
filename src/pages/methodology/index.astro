@@ -1,0 +1,43 @@
+---
+import AuditDisclosureBar from '../../components/AuditDisclosureBar.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { gazetteSite } from '../../lib/gazette-catalog.ts';
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '评测方法论' },
+];
+---
+
+<GazetteFrame
+  title="2027 量化评测公式与统计口径说明"
+  description="公开 2027 节点评测局在专线传输、现代协议栈、运营跨度及定价透明度四大维度的加权算法。"
+  canonicalPath="/methodology/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border border-[#CFD3C4] bg-white p-6 space-y-4">
+    <h1 class="text-2xl font-extrabold text-[#191D16]">2027 量化评测模型与统计口径</h1>
+    <p class="text-sm leading-relaxed text-[#384031]">
+      本站全部评分与六维排行均在构建阶段依据 {gazetteSite.data_updated_at} 结构化数据自动演算，主要考察四项核心权重：
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-4 text-xs">
+        <div class="font-extrabold text-[#4A5D23]">1. 传输链路底座（35%）</div>
+        <p class="mt-1.5 text-[#384031]">优先认可明确配置 IEPL / IPLC 专线或 BGP 多线冗余架构的服务商。</p>
+      </div>
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-4 text-xs">
+        <div class="font-extrabold text-[#4A5D23]">2. 协议现代度与兼容性（25%）</div>
+        <p class="mt-1.5 text-[#384031]">核查是否支持 VLESS 与 Trojan 现代加密协议栈，兼顾主流跨平台内核。</p>
+      </div>
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-4 text-xs">
+        <div class="font-extrabold text-[#4A5D23]">3. 跨周期运营韧性（22%）</div>
+        <p class="mt-1.5 text-[#384031]">依据上线年份至 2027 年的持续在售跨度衡量抗风险与长期服务能力。</p>
+      </div>
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-4 text-xs">
+        <div class="font-extrabold text-[#4A5D23]">4. 资费与配额透明度（18%）</div>
+        <p class="mt-1.5 text-[#384031]">核对公开月付门槛、明确流量配额、优惠码清晰度与多周期可选完整度。</p>
+      </div>
+    </div>
+  </section>
+  <AuditDisclosureBar />
+</GazetteFrame>

@@ -1,0 +1,38 @@
+---
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { issueCases } from '../../lib/gazette-catalog.ts';
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '排障手册' },
+];
+---
+
+<GazetteFrame
+  title="2027 订阅与网络故障排查手册"
+  description="汇总订阅拉取超时、协议兼容空白、晚高峰降速、终端 CLI 未走代理与流量异常消耗五大高频故障解决方案。"
+  canonicalPath="/issues/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border border-[#CFD3C4] bg-white p-6">
+    <h1 class="text-2xl font-extrabold text-[#191D16]">2027 订阅与网络排障手册</h1>
+    <p class="mt-2 text-sm text-[#384031]">
+      按现象定位原因并遵循标准排障顺序，快速恢复节点连通与分流稳定。
+    </p>
+
+    <div class="mt-5 space-y-3">
+      {issueCases.map((item) => (
+        <a
+          href={`/issues/${item.slug}/`}
+          class="block border border-[#CFD3C4] bg-[#F2F3EE]/50 p-4 transition-colors hover:border-[#4A5D23] hover:bg-white"
+        >
+          <span class="bg-[#1E2419] px-2 py-0.5 text-[10px] font-bold text-white whitespace-nowrap">
+            {item.category}
+          </span>
+          <h2 class="mt-2 text-base font-extrabold text-[#191D16]">{item.title}</h2>
+          <p class="mt-1 text-xs leading-relaxed text-[#384031]">{item.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</GazetteFrame>

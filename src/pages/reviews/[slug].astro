@@ -1,0 +1,171 @@
+---
+import AuditDisclosureBar from '../../components/AuditDisclosureBar.astro';
+import ConversionBox from '../../components/ConversionBox.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import {
+  formatClientCompat,
+  formatDevicePolicy,
+  formatRefundRule,
+  formatUnitCost,
+  formatYuanPrice,
+} from '../../lib/editorial-format.ts';
+import { gazetteSite, providerProfiles } from '../../lib/gazette-catalog.ts';
+import { evaluatedProviders, getEvaluatedProvider } from '../../lib/rank-calculator.ts';
+
+export function getStaticPaths() {
+  return providerProfiles.map((brand) => ({
+    params: { slug: brand.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const entry = getEvaluatedProvider(slug);
+if (!entry) {
+  throw new Error(`未找到服务商档案: ${slug}`);
+}
+
+const { brand, effectiveRank } = entry;
+const neighbors = evaluatedProviders.filter((e) => e.brand.slug !== brand.slug).slice(0, 4);
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '全库对比表', href: '/providers/' },
+  { label: `${brand.name} 评测` },
+];
+---
+
+<GazetteFrame
+  title={`${brand.name} 2027 实测规格与套餐价格档案`}
+  description={`${brand.name} 采用 ${brand.line_type_raw} 传输与 ${brand.protocols_raw} 协议，${brand.plans_summary}。`}
+  canonicalPath={`/reviews/${brand.slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border border-[#CFD3C4] bg-white p-6 sm:p-8">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="bg-[#4A5D23] px-2.5 py-0.5 font-mono font-bold text-white whitespace-nowrap">
+        综合顺位 #{effectiveRank}
+      </span>
+      <span class="bg-[#EEF2E4] px-2.5 py-0.5 font-semibold text-[#374619] whitespace-nowrap">
+        {entry.tierLabel}
+      </span>
+      <span class="border border-[#CFD3C4] px-2.5 py-0.5 font-mono text-[#616B58] whitespace-nowrap">
+        核验日期：{gazetteSite.data_updated_at}
+      </span>
+    </div>
+
+    <h1 class="mt-4 text-2xl font-extrabold text-[#191D16] sm:text-3xl">
+      {brand.name} 2027 线路架构、资费表与适配实录
+    </h1>
+
+    <p class="mt-3 text-sm leading-relaxed text-[#384031]">
+      {brand.highlight_summary}
+    </p>
+
+    <div class="mt-6 grid grid-cols-2 gap-3 border-t border-[#E6E8DF] pt-5 sm:grid-cols-4">
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-3.5">
+        <div class="text-[11px] text-[#616B58] whitespace-nowrap">专线架构得分</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#191D16] whitespace-nowrap">
+          {entry.lineScore}
+        </div>
+      </div>
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-3.5">
+        <div class="text-[11px] text-[#616B58] whitespace-nowrap">协议现代度</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#191D16] whitespace-nowrap">
+          {entry.protocolScore}
+        </div>
+      </div>
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-3.5">
+        <div class="text-[11px] text-[#616B58] whitespace-nowrap">周期稳定性</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#191D16] whitespace-nowrap">
+          {entry.longevityScore}
+        </div>
+      </div>
+      <div class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-3.5">
+        <div class="text-[11px] text-[#616B58] whitespace-nowrap">综合量化分</div>
+        <div class="mt-1 font-mono text-xl font-extrabold text-[#4A5D23] whitespace-nowrap">
+          {entry.compositeScore}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 grid gap-3 border-t border-[#E6E8DF] pt-4 text-xs sm:grid-cols-3">
+      <div class="bg-[#F2F3EE] px-3.5 py-2.5">
+        <span class="text-[#616B58]">并发限制：</span>
+        <strong class="text-[#191D16]">{formatDevicePolicy(brand.device_limit_type)}</strong>
+      </div>
+      <div class="bg-[#F2F3EE] px-3.5 py-2.5">
+        <span class="text-[#616B58]">客户端支持：</span>
+        <strong class="text-[#191D16]">{formatClientCompat(brand.client_support)}</strong>
+      </div>
+      <div class="bg-[#F2F3EE] px-3.5 py-2.5">
+        <span class="text-[#616B58]">售后条款：</span>
+        <strong class="text-[#191D16]">{formatRefundRule(brand.refund_policy)}</strong>
+      </div>
+    </div>
+  </section>
+
+  <ConversionBox entry={entry} />
+
+  <section class="border border-[#CFD3C4] bg-white p-6">
+    <h2 class="text-lg font-extrabold text-[#191D16]">在售套餐明细分拆</h2>
+    {entry.plans.length > 0 ? (
+      <div class="gazette-scroll-x mt-4">
+        <table class="w-full min-w-[680px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b-2 border-[#1E2419] bg-[#E6E8DF] text-[#191D16]">
+              <th class="px-3 py-2.5 font-extrabold whitespace-nowrap">套餐名</th>
+              <th class="px-3 py-2.5 font-extrabold whitespace-nowrap">计费周期</th>
+              <th class="px-3 py-2.5 font-extrabold whitespace-nowrap">标价</th>
+              <th class="px-3 py-2.5 font-extrabold whitespace-nowrap">流量额度</th>
+              <th class="px-3 py-2.5 font-extrabold whitespace-nowrap">备注</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E6E8DF]">
+            {entry.plans.map((p) => (
+              <tr>
+                <td class="px-3 py-2.5 font-bold text-[#191D16] whitespace-nowrap">{p.name}</td>
+                <td class="px-3 py-2.5 text-[#384031] whitespace-nowrap">
+                  {p.period === 'month' ? '月付' : p.period === 'year' ? '年付' : '一次性不限时'}
+                </td>
+                <td class="px-3 py-2.5 font-mono font-bold text-[#4A5D23] whitespace-nowrap">
+                  {formatYuanPrice(p.price)}
+                </td>
+                <td class="px-3 py-2.5 font-mono text-[#191D16] whitespace-nowrap">
+                  {p.data_gb ? `${p.data_gb} GB` : '按官网规格'}
+                </td>
+                <td class="px-3 py-2.5 text-[#616B58] whitespace-nowrap">
+                  {p.note || '按周期重置'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <p class="mt-3 text-xs leading-relaxed text-[#384031]">
+        {brand.plans_summary}
+      </p>
+    )}
+  </section>
+
+  <section class="border border-[#CFD3C4] bg-white p-6">
+    <h2 class="text-base font-extrabold text-[#191D16]">同库其它服务商参考</h2>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {neighbors.map((nb) => (
+        <a
+          href={`/reviews/${nb.brand.slug}/`}
+          class="border border-[#CFD3C4] bg-[#F2F3EE]/60 p-3.5 text-xs transition-colors hover:border-[#4A5D23] hover:bg-white"
+        >
+          <div class="font-extrabold text-[#191D16] whitespace-nowrap">
+            #{nb.effectiveRank} {nb.brand.name}
+          </div>
+          <div class="mt-1 font-mono text-[11px] text-[#4A5D23] whitespace-nowrap">
+            {formatYuanPrice(nb.effectiveMonthlyPrice)} · {formatUnitCost(nb.effectiveUnitCostPerGb)}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <AuditDisclosureBar />
+</GazetteFrame>

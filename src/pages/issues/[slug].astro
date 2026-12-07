@@ -1,0 +1,46 @@
+---
+import LongformEssayLayout from '../../components/LongformEssayLayout.astro';
+import GazetteFrame from '../../layouts/GazetteFrame.astro';
+import { getIssueBySlug, issueCases } from '../../lib/gazette-catalog.ts';
+
+export function getStaticPaths() {
+  return issueCases.map((i) => ({ params: { slug: i.slug } }));
+}
+
+const { slug } = Astro.params;
+const issue = getIssueBySlug(slug);
+if (!issue) {
+  throw new Error(`未找到排障词条: ${slug}`);
+}
+
+const breadcrumbs = [
+  { label: '首页总览', href: '/' },
+  { label: '排障手册', href: '/issues/' },
+  { label: issue.category },
+];
+---
+
+<GazetteFrame
+  title={issue.title}
+  description={issue.summary}
+  canonicalPath={`/issues/${issue.slug}/`}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+>
+  <LongformEssayLayout
+    title={issue.title}
+    category={issue.category}
+    updatedAt={issue.updated_at}
+    summary={issue.summary}
+    coreTakeaway={issue.core_takeaway}
+    sections={issue.sections}
+    faqs={issue.faqs ?? []}
+    keywords={issue.target_keywords}
+    relatedLinks={[
+      { label: '2027 综合排行榜', href: '/ranking/' },
+      { label: '客户端适配库', href: '/clients/' },
+      { label: 'IEPL/IPLC 专线专题', href: '/recommend/iepl/' },
+      { label: '全库服务商对比', href: '/providers/' },
+    ]}
+  />
+</GazetteFrame>
